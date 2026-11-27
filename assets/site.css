@@ -22,6 +22,9 @@
   --ocean: #345c80;
   --gold: #6f581d;
   --plum: #715278;
+  --rose: #8e3f5a;
+  --jade: #1f6461;
+  --slate: #4a5563;
   --serif: "Noto Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 12px;
@@ -55,6 +58,9 @@
     --ocean: #aacbec;
     --gold: #e3cb86;
     --plum: #dac2e5;
+    --rose: #f2b3c7;
+    --jade: #92d3cc;
+    --slate: #c0c9d6;
   }
 }
 
@@ -362,6 +368,9 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
 .swatches .ocean { --swatch: var(--ocean); }
 .swatches .gold { --swatch: var(--gold); }
 .swatches .plum { --swatch: var(--plum); }
+.swatches .rose { --swatch: var(--rose); }
+.swatches .jade { --swatch: var(--jade); }
+.swatches .slate { --swatch: var(--slate); }
 
 .privacy-copy p:not(.lead) { max-width: 44ch; margin-top: 1rem; }
 
