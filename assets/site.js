@@ -127,3 +127,75 @@ if (copyEmail) {
     }
   });
 }
+
+// Screenshot lightbox. Each capture is a plain link to its image file, so
+// without JavaScript the browser opens the image directly.
+const lightbox = document.querySelector("#lightbox");
+if (typeof lightbox?.showModal === "function") {
+  const links = [...document.querySelectorAll(".zoom-link")];
+  const image = lightbox.querySelector("#lightbox-image");
+  const title = lightbox.querySelector("#lightbox-title");
+  const count = lightbox.querySelector("#lightbox-count");
+  const caption = lightbox.querySelector("#lightbox-caption");
+  const original = lightbox.querySelector("#lightbox-original");
+  const status = lightbox.querySelector("#lightbox-status");
+  let current = 0;
+  let lightboxOpener = null;
+
+  const showCapture = (index) => {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    const source = link.querySelector("img");
+    const url = link.getAttribute("href");
+    image.src = url;
+    original.href = url;
+    image.alt = source.alt;
+    title.textContent = link.dataset.title;
+    count.textContent = `${current + 1} de ${links.length}`;
+    caption.textContent = link.closest("figure")?.querySelector("figcaption")?.textContent ?? "";
+  };
+
+  const step = (delta) => {
+    showCapture(current + delta);
+    status.textContent = `${title.textContent}, captura ${count.textContent}.`;
+  };
+
+  links.forEach((link, index) => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      lightboxOpener = link;
+      status.textContent = "";
+      showCapture(index);
+      lightbox.showModal();
+    });
+  });
+
+  lightbox.querySelector("#lightbox-close").addEventListener("click", () => lightbox.close());
+  lightbox.querySelectorAll("[data-step]").forEach((button) => {
+    button.addEventListener("click", () => step(Number(button.dataset.step)));
+  });
+
+  lightbox.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === "ArrowLeft") step(-1);
+    else if (event.key === "ArrowRight") step(1);
+    else return;
+    event.preventDefault();
+  });
+
+  // A click on the backdrop lands on the dialog element outside its box.
+  lightbox.addEventListener("click", (event) => {
+    if (event.target !== lightbox) return;
+    const box = lightbox.getBoundingClientRect();
+    const inside = event.clientX >= box.left && event.clientX <= box.right &&
+      event.clientY >= box.top && event.clientY <= box.bottom;
+    if (!inside) lightbox.close();
+  });
+
+  lightbox.addEventListener("close", () => {
+    lightboxOpener?.focus({ preventScroll: true });
+    lightboxOpener = null;
+  });
+}

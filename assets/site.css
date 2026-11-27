@@ -165,7 +165,7 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
 }
 
 .primary { color: var(--on-accent); background: var(--accent); }
@@ -239,6 +239,53 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
 }
 
 .hero-screen figcaption { margin: 0 0 .6rem; }
+
+.hero-actions { margin-top: 1.75rem; }
+
+.eyebrow {
+  margin-bottom: .6rem;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+/* Screenshot links. Without JavaScript they open the full image file; with it,
+   site.js shows the uncropped capture in the lightbox dialog. */
+.zoom-link {
+  position: relative;
+  display: block;
+  border-radius: 1.4rem;
+  cursor: zoom-in;
+}
+
+.hero-screen .zoom-link { border-radius: 1.4rem 1.4rem 0 0; }
+.zoom-link img { transition: border-color 150ms ease; }
+.zoom-link:hover img { border-color: var(--outline); }
+
+.zoom-hint {
+  position: absolute;
+  inset: auto .75rem .75rem auto;
+  padding: .25rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(.25rem);
+  transition: opacity 150ms ease, transform 150ms ease;
+  pointer-events: none;
+}
+
+.zoom-link:hover .zoom-hint,
+.zoom-link:focus-visible .zoom-hint { opacity: 1; transform: none; }
+
+@media (hover: none) {
+  .zoom-hint { opacity: 1; transform: none; }
+}
 
 /* Landing: sections */
 
@@ -424,6 +471,70 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
   background: var(--surface-low);
 }
 
+/* Screenshot lightbox */
+
+.lightbox {
+  width: min(30rem, calc(100% - 2rem));
+  height: calc(100% - 2rem);
+  height: calc(100dvh - 2rem);
+  max-width: none;
+  max-height: none;
+  padding: clamp(.9rem, 3vw, 1.25rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(14rem, 1fr) auto auto;
+  gap: .75rem;
+}
+
+.lightbox::backdrop { background: #15201bcc; }
+
+.lightbox-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: .5rem 1rem;
+}
+
+.lightbox-title { font-size: clamp(1.35rem, 3vw, 1.6rem); line-height: 1.2; }
+.lightbox-count { margin-top: .15rem; color: var(--muted); font-size: .875rem; }
+
+.lightbox-frame {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+}
+
+.lightbox-image {
+  width: auto;
+  max-height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: #f8f7f2;
+}
+
+/* All three captures are 1080 × 2400, so the width can follow the frame. */
+@supports (width: 1cqh) {
+  .lightbox-image { max-height: none; width: min(100cqw, 45cqh); }
+}
+
+.lightbox-details { font-size: .875rem; text-align: center; }
+.lightbox-caption { color: var(--muted); }
+.lightbox-caption:empty { display: none; }
+.lightbox-original { display: inline-grid; align-items: center; min-height: 2rem; }
+
+.lightbox-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.lightbox-nav .button { min-width: min(7.5rem, 100%); }
+
 /* Legal pages */
 
 .legal-main { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3.5rem, 8vw, 6rem); }
@@ -483,6 +594,13 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
 .legal-document code { overflow-wrap: anywhere; font-size: .92em; }
 .legal-document .disclosure { margin-top: .9rem; font-size: .9375rem; }
 
+/* Section index for the long legal texts. */
+.legal-document .toc { margin-block: -.75rem 0; }
+.toc-title { color: var(--muted); font-size: .875rem; font-weight: 600; }
+.legal-document .toc ol { margin-top: .4rem; font-size: 1rem; }
+.legal-document .toc li + li { margin-top: 0; }
+.toc a { display: inline-block; padding-block: .3rem; }
+
 .email-panel {
   display: grid;
   gap: .9rem;
@@ -539,11 +657,51 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
   .site-nav { gap: 0 1rem; }
 }
 
+/* Motion. Entrance animations use opacity and transform and do not delay
+   controls. Content stays visible and usable when
+   CSS animations are unavailable or reduced motion is requested. */
+
+:root { --mark: color-mix(in srgb, var(--accent) 20%, transparent); }
+
+h2:target, :target > h2, section:target h2 { border-radius: .3rem; }
+
+@keyframes rise-in {
+  from { opacity: .75; transform: translateY(.3rem); }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(.5rem) scale(.985); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* Marks the destination of an in-page link, then fades out. */
+@keyframes target-mark {
+  from { background-color: var(--mark); box-shadow: 0 0 0 .4rem var(--mark); }
+  to { background-color: transparent; box-shadow: 0 0 0 .4rem transparent; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:active { transform: translateY(1px); }
+  .hero-copy { animation: rise-in 300ms cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-screen { animation: rise-in 380ms cubic-bezier(.2, .7, .2, 1) both; }
+
+  .cookie-dialog[open], .lightbox[open] { animation: dialog-in 200ms cubic-bezier(.2, .7, .2, 1); }
+  .cookie-dialog[open]::backdrop, .lightbox[open]::backdrop { animation: fade-in 200ms ease-out; }
+
+  h2:target, :target > h2, section:target h2 { animation: target-mark 1.8s ease-out 150ms both; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+  /* Same orientation cue, without motion. */
+  h2:target, :target > h2, section:target h2 { background-color: var(--mark); box-shadow: 0 0 0 .4rem var(--mark); }
 }
 
 @media print {
-  .site-header nav, .cookie-notice, .cookie-dialog, .site-footer .footer-links, .skip-link { display: none !important; }
+  .site-header nav, .cookie-notice, .cookie-dialog, .lightbox, .site-footer .footer-links, .skip-link,
+  .hero-actions, .zoom-hint, .toc { display: none !important; }
   body { padding: 0; }
 }

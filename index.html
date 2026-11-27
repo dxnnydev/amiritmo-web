@@ -42,16 +42,22 @@
       <div class="hero-copy">
         <h1 id="hero-title">Pequeños pasos, grandes cambios.</h1>
         <p class="hero-intro">Elige los hábitos que quieres practicar, marca lo que haces cada día y consulta tu progreso.</p>
+        <p class="hero-actions"><a class="button secondary" href="#como-funciona">Ver cómo funciona</a></p>
         <p class="status">App gratuita para Android, en preparación.</p>
       </div>
       <figure class="screen hero-screen">
-        <img src="assets/hoy.png" width="1080" height="2400" fetchpriority="high" alt="Pantalla Hoy de la app: viernes 27 de noviembre, dos de tres hábitos completados. Estudiar y Leer están marcados; Practicar un idioma, pendiente.">
+        <a class="zoom-link" href="assets/hoy.png" data-title="Pantalla Hoy">
+          <img src="assets/hoy.png" width="1080" height="2400" fetchpriority="high" alt="Pantalla Hoy de la app: viernes 27 de noviembre, dos de tres hábitos completados. Estudiar y Leer están marcados; Practicar un idioma, pendiente.">
+          <span class="sr-only">Ver captura completa</span>
+          <span class="zoom-hint" aria-hidden="true">Ampliar</span>
+        </a>
         <figcaption>Pantalla Hoy, con datos de demostración</figcaption>
       </figure>
     </section>
 
     <section id="habitos" class="shell section" aria-labelledby="app-title">
-      <div>
+      <div id="como-funciona">
+        <p class="eyebrow">Cómo funciona</p>
         <h2 id="app-title">Hoy, Progreso y Ajustes</h2>
         <dl class="tabs">
           <div>
@@ -78,13 +84,18 @@
         </dl>
       </div>
       <figure class="screen section-screen">
-        <img src="assets/progreso.png" width="1080" height="2400" loading="lazy" alt="Pantalla Progreso: diez de quince hábitos completados esta semana, con una barra por día, cumplimiento general del 67 %, racha actual y mejor racha de cinco días, e historial.">
+        <a class="zoom-link" href="assets/progreso.png" data-title="Pantalla Progreso">
+          <img src="assets/progreso.png" width="1080" height="2400" loading="lazy" alt="Pantalla Progreso: diez de quince hábitos completados esta semana, con una barra por día, cumplimiento general del 67 %, racha actual y mejor racha de cinco días, e historial.">
+          <span class="sr-only">Ver captura completa</span>
+          <span class="zoom-hint" aria-hidden="true">Ampliar</span>
+        </a>
         <figcaption>Pantalla Progreso, con datos de demostración</figcaption>
       </figure>
     </section>
 
     <section id="privacidad" class="shell section" aria-labelledby="privacy-title">
       <div class="privacy-copy">
+        <p class="eyebrow">Privacidad</p>
         <h2 id="privacy-title">Tu cuenta y tus datos</h2>
         <p class="lead">Para registrarte basta con un correo y una contraseña. No pedimos tu nombre, tu teléfono ni tu fecha de nacimiento.</p>
         <p>Antes de crear la cuenta puedes abrir por separado los términos y la política de privacidad. La casilla para aceptarlos empieza sin marcar.</p>
@@ -97,7 +108,11 @@
         </ul>
       </div>
       <figure class="screen section-screen cropped">
-        <img src="assets/registro.png" width="1080" height="2400" loading="lazy" alt="Pantalla de registro de la app: campos vacíos de correo, contraseña y confirmación, y la casilla de aceptación de los términos y la política de privacidad sin marcar.">
+        <a class="zoom-link" href="assets/registro.png" data-title="Pantalla de registro">
+          <img src="assets/registro.png" width="1080" height="2400" loading="lazy" alt="Pantalla de registro de la app: campos vacíos de correo, contraseña y confirmación, y la casilla de aceptación de los términos y la política de privacidad sin marcar.">
+          <span class="sr-only">Ver captura completa</span>
+          <span class="zoom-hint" aria-hidden="true">Ampliar</span>
+        </a>
         <figcaption>Pantalla de registro de la app</figcaption>
       </figure>
     </section>
@@ -127,6 +142,27 @@
       <button class="button secondary" type="button" data-decision="rejected">Rechazar</button>
       <button class="button quiet" type="button" id="cookie-close" autofocus>Cerrar</button>
     </div>
+  </dialog>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <div>
+        <h2 class="lightbox-title" id="lightbox-title">Captura de la app</h2>
+        <p class="lightbox-count" id="lightbox-count"></p>
+      </div>
+      <button class="button secondary" type="button" id="lightbox-close" autofocus>Cerrar</button>
+    </div>
+    <div class="lightbox-frame">
+      <img class="lightbox-image" id="lightbox-image" src="assets/hoy.png" width="1080" height="2400" loading="lazy" alt="">
+    </div>
+    <div class="lightbox-details">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <a class="lightbox-original" id="lightbox-original" href="assets/hoy.png" target="_blank" rel="noopener">Abrir original en otra pestaña</a>
+    </div>
+    <div class="lightbox-nav">
+      <button class="button secondary" type="button" data-step="-1">Anterior</button>
+      <button class="button secondary" type="button" data-step="1">Siguiente</button>
+    </div>
+    <p class="sr-only" id="lightbox-status" role="status"></p>
   </dialog>
   <p class="sr-only" id="cookie-announcement" role="status"></p>
 </body>
