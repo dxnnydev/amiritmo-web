@@ -9,17 +9,49 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>A Mi Ritmo · Pequeños pasos, grandes cambios</title>
-  <link rel="icon" href="assets/icono.png" type="image/png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" id="favicon">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="home">
+  <!-- Icon sprite. Paths follow the app's own icons (ui/components/RhythmIcons.kt):
+       24-unit grid, 1.75 stroke, round caps. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 3 5V18Q8 16 12 19Q16 16 21 18V5Q16 3 12 6V19"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M5 15.5L16.5 4L20 7.5L8.5 19L4 20Z M14 6.5L17.5 10"/></symbol>
+    <symbol id="i-speech" viewBox="0 0 24 24"><path d="M4 5H20V16H9L4 20Z M8 9H16 M8 12H13"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5L12 4L20.5 10.5 M5.5 9V20H18.5V9 M10 20V14H14V20"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 20V11.5 M12 14C12 10.5 9.5 8.5 5.5 8.5C5.5 12 8 14 12 14Z M12 11.5C12 7.5 14.5 4.5 18.5 4.5C18.5 8.5 16 11.5 12 11.5Z M8 20H16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.25L11 14.75L15.75 9.75"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 17.5H14.5 M10.25 20.5H13.75 M9.5 17.5V15.5C7.5 14.3 6.25 12.3 6.25 10C6.25 6.8 8.8 4.25 12 4.25C15.2 4.25 17.75 6.8 17.75 10C17.75 12.3 16.5 14.3 14.5 15.5V17.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M6 5.5H18Q19.5 5.5 19.5 7V18.5Q19.5 20 18 20H6Q4.5 20 4.5 18.5V7Q4.5 5.5 6 5.5Z M4.5 10H19.5 M8.5 3.75V7 M15.5 3.75V7 M9 14.5L11 16.5L15 12.75"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6L19 4V15.5 M9 9.5L19 7.5"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="15.5" r="2"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M19.5 4.5L11 13 M11 13C9.5 11.5 6.5 12 6 14.5C5.6 16.6 5 18.5 3.75 19.5C7 20.5 10.5 19.5 11.5 17.5C12.25 16 12.25 14.25 11 13Z"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4.5 15V12.5C4.5 8.1 7.9 4.75 12 4.75C16.1 4.75 19.5 8.1 19.5 12.5V15 M4.5 14H7Q8 14 8 15V18.5Q8 19.5 7 19.5H5.5Q4.5 19.5 4.5 18.5Z M19.5 14H17Q16 14 16 15V18.5Q16 19.5 17 19.5H18.5Q19.5 19.5 19.5 18.5Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5C18.4 17.7 15.4 20 11.8 20C7.3 20 3.75 16.4 3.75 12C3.75 8.4 6.1 5.4 9.4 4.4C8.7 5.6 8.4 7 8.4 8.4C8.4 12.6 11.8 16 16 16C17.3 16 18.5 15.4 19.5 14.5Z"/></symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><path d="M3.5 16.5H20.5 M7 16.5A5 5 0 0 1 17 16.5 M12 5V7 M5.3 9.8L6.7 11.2 M18.7 9.8L17.3 11.2 M8 20H16"/></symbol>
+    <symbol id="i-progress" viewBox="0 0 24 24"><rect x="4.5" y="12" width="4" height="7.5" rx="1.5"/><rect x="10" y="8" width="4" height="11.5" rx="1.5"/><rect x="15.5" y="4.5" width="4" height="15" rx="1.5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 8H6.75 M11.25 8H20 M4 16H12.75 M17.25 16H20"/><circle cx="9" cy="8" r="2.25"/><circle cx="15" cy="16" r="2.25"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.75C7.2 3.75 3.75 7.3 3.75 11.75C3.75 16.4 7.5 20.25 12 20.25C13.2 20.25 13.8 19.4 13.4 18.4C12.9 17.2 13.6 16 15 16H16.5C18.6 16 20.25 14.4 20.25 12.2C20.25 7.5 16.6 3.75 12 3.75Z"/><circle cx="8" cy="11" r="1"/><circle cx="11" cy="7.75" r="1"/><circle cx="15.25" cy="8.5" r="1"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4.5 10V14H7.5L15.5 18.5V5.5L7.5 10Z M18.5 9.5Q20 12 18.5 14.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.75 12C5 7.75 8.25 5.75 12 5.75C15.75 5.75 19 7.75 21.25 12C19 16.25 15.75 18.25 12 18.25C8.25 18.25 5 16.25 2.75 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-podium" viewBox="0 0 24 24"><path d="M3.5 20H20.5 M5 20V14H9.5V20 M9.5 20V9H14.5V20 M14.5 20V12H19V20"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11A6 6 0 0 1 18 11V16.5L19.5 18H4.5Z M10 20.5H14"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M18.5 8A7 7 0 1 0 19 12 M19 4V8H15"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5.5 M6.5 11L12 5.5L17.5 11"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M5.5 5.5H18.5Q20.5 5.5 20.5 7.5V16.5Q20.5 18.5 18.5 18.5H5.5Q3.5 18.5 3.5 16.5V7.5Q3.5 5.5 5.5 5.5Z M4.5 7L12 12.5L19.5 7"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12L10 17L19 7"/></symbol>
+  </svg>
+
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="./" aria-current="page"><img src="assets/icono.png" width="36" height="36" alt=""><span>A Mi Ritmo</span></a>
+      <a class="brand" href="./" aria-current="page"><img src="assets/favicon.svg" width="36" height="36" alt=""><span>A Mi Ritmo</span></a>
       <nav class="site-nav" aria-label="Navegación principal">
-        <a href="#habitos">La app</a>
+        <a href="#como-funciona">La app</a>
+        <a href="#pruebalo">Pruébala</a>
         <a href="#privacidad">Privacidad</a>
       </nav>
     </div>
@@ -38,67 +70,257 @@
     </div>
   </section>
   <main id="main" tabindex="-1">
+    <!-- Hero -->
     <section class="shell hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Pequeños pasos, grandes cambios.</h1>
-        <p class="hero-intro">Elige los hábitos que quieres practicar, marca lo que haces cada día y consulta tu progreso.</p>
-        <p class="hero-actions"><a class="button secondary" href="#como-funciona">Ver cómo funciona</a></p>
-        <p class="status">App gratuita para Android, en preparación.</p>
+        <h1 id="hero-title">Pequeños pasos, <span class="scribble">grandes cambios<svg class="scribble-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 17C70 7 160 5 296 12"/></svg></span>.</h1>
+        <p class="hero-intro">Elige los hábitos que quieres practicar, marca lo que haces cada día y mira cómo crece tu constancia.</p>
+        <p class="idea" hidden>
+          <span class="idea-label">Hoy podrías</span>
+          <span class="idea-word" id="idea-word" aria-live="polite">leer</span>
+          <button class="idea-button" type="button" id="idea-button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shuffle"/></svg><span>Otra idea</span></button>
+        </p>
+        <p class="hero-actions">
+          <a class="button primary" href="#pruebalo">Pruébala aquí</a>
+          <a class="button secondary" href="#como-funciona">Ver cómo funciona</a>
+        </p>
       </div>
-      <figure class="screen hero-screen">
-        <a class="zoom-link" href="assets/hoy.png" data-title="Pantalla Hoy">
-          <img src="assets/hoy.png" width="1080" height="2400" fetchpriority="high" alt="Pantalla Hoy de la app: viernes 27 de noviembre, tres de cuatro hábitos completados y un brote que crece en el anillo del día. Regar las plantas, un hábito propio, y Estudiar están marcados; Leer lleva tres días seguidos y tiene la nota «Capítulo 4 de la novela»; Practicar un idioma sigue pendiente.">
-          <span class="sr-only">Ver captura completa</span>
-          <span class="zoom-hint" aria-hidden="true">Ampliar</span>
-        </a>
-        <figcaption>Pantalla Hoy, con datos de demostración</figcaption>
-      </figure>
+      <div class="hero-stage" id="hero-stage">
+        <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <circle class="orbit-track" cx="100" cy="100" r="92"/>
+          <circle class="orbit-arc" cx="100" cy="100" r="92" pathLength="100"/>
+          <circle class="orbit-dot" cx="100" cy="8" r="4.5"/>
+        </svg>
+        <span class="leaf leaf-a" aria-hidden="true"></span>
+        <span class="leaf leaf-b" aria-hidden="true"></span>
+        <span class="leaf leaf-c" aria-hidden="true"></span>
+        <figure class="screen hero-screen tilt" id="hero-tilt">
+          <a class="zoom-link" href="assets/hoy.png" data-title="Pantalla Hoy">
+            <img src="assets/hoy.png" width="1080" height="2400" fetchpriority="high" alt="Pantalla Hoy de la app: viernes 27 de noviembre, tres de cuatro hábitos completados y un brote que crece en el anillo del día. Regar las plantas, un hábito propio, y Estudiar están marcados; Leer lleva tres días seguidos y tiene la nota «Capítulo 4 de la novela»; Practicar un idioma sigue pendiente.">
+            <span class="sr-only">Ver captura completa</span>
+            <span class="zoom-hint" aria-hidden="true">Ampliar</span>
+          </a>
+          <figcaption>Pantalla Hoy, con datos de demostración</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section id="habitos" class="shell section" aria-labelledby="app-title">
-      <div id="como-funciona">
-        <p class="eyebrow">Cómo funciona</p>
-        <h2 id="app-title">Hoy, Progreso y Ajustes</h2>
-        <dl class="tabs">
-          <div>
-            <dt>Hoy</dt>
-            <dd>
-              Eliges entre catorce prácticas, como leer, estudiar o practicar un idioma, o creas la tuya con su propio nombre, y le das un icono y un color. Durante el día marcas lo que ya hiciste con un toque o deslizando; si te equivocas, lo deshaces. Cada hábito tiene su calendario y puedes dejar una nota breve en los días que marques.
-              <ul class="swatches" role="list" aria-label="Colores disponibles">
-                <li class="sage">Salvia</li>
-                <li class="clay">Arcilla</li>
-                <li class="ocean">Océano</li>
-                <li class="gold">Mostaza</li>
-                <li class="plum">Ciruela</li>
-                <li class="rose">Rosa</li>
-                <li class="jade">Jade</li>
-                <li class="slate">Pizarra</li>
-              </ul>
-            </dd>
+    <!-- Practice ribbon -->
+    <div class="ribbon">
+      <ul class="ribbon-list" role="list" aria-label="Algunas de las catorce prácticas del catálogo">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Leer</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Estudiar</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-speech"/></svg>Practicar un idioma</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Practicar un instrumento</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg>Aprender algo nuevo</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg>Escuchar un pódcast</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-brush"/></svg>Dibujar o crear algo</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>Un rato sin pantallas</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Organizar mi espacio</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Planificar mi día</li>
+      </ul>
+    </div>
+
+    <!-- How it works: tabbed tour. Without JavaScript every panel is shown in order. -->
+    <section id="como-funciona" class="shell section tour" aria-labelledby="tour-title">
+      <div class="section-head reveal">
+        <h2 id="tour-title">Cómo funciona</h2>
+      </div>
+      <div class="tabs-list reveal" role="tablist" aria-label="Pantallas de la app" hidden>
+        <button class="tab" type="button" role="tab" id="tab-hoy" aria-controls="panel-hoy" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-today"/></svg>Hoy</button>
+        <button class="tab" type="button" role="tab" id="tab-progreso" aria-controls="panel-progreso" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg>Progreso</button>
+        <button class="tab" type="button" role="tab" id="tab-detalle" aria-controls="panel-detalle" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Detalle</button>
+      </div>
+      <div class="tab-panels">
+        <div class="tab-panel reveal" id="panel-hoy" role="tabpanel" aria-labelledby="tab-hoy">
+          <div class="panel-copy">
+            <h3>Marca tu día</h3>
+            <p>Eliges entre catorce prácticas, como leer, estudiar o practicar un idioma, o creas la tuya con su propio nombre, y le das un icono y un color.</p>
+            <ul class="checklist" role="list">
+              <li>Marca con un toque o deslizando hacia la derecha.</li>
+              <li>Si te equivocas, lo deshaces.</li>
+              <li>Deja una nota breve en los días que marques.</li>
+              <li>Ordena tus hábitos arrastrándolos.</li>
+            </ul>
+            <ul class="swatches" role="list" aria-label="Colores disponibles">
+              <li class="sage">Salvia</li>
+              <li class="clay">Arcilla</li>
+              <li class="ocean">Océano</li>
+              <li class="gold">Mostaza</li>
+              <li class="plum">Ciruela</li>
+              <li class="rose">Rosa</li>
+              <li class="jade">Jade</li>
+              <li class="slate">Pizarra</li>
+            </ul>
           </div>
-          <div>
-            <dt>Progreso</dt>
-            <dd>Cuántos hábitos completaste cada día de la semana, tu historial y tus rachas. Si dejas un hábito, sus registros se quedan en el historial.</dd>
+          <figure class="screen panel-screen">
+            <a class="zoom-link" href="assets/hoy.png" data-title="Pantalla Hoy">
+              <img src="assets/hoy.png" width="1080" height="2400" loading="lazy" alt="Pantalla Hoy de la app con cuatro hábitos, tres marcados y el anillo del día casi completo.">
+              <span class="sr-only">Ver captura completa</span>
+              <span class="zoom-hint" aria-hidden="true">Ampliar</span>
+            </a>
+            <figcaption>Pantalla Hoy, con datos de demostración</figcaption>
+          </figure>
+        </div>
+        <div class="tab-panel reveal" id="panel-progreso" role="tabpanel" aria-labelledby="tab-progreso">
+          <div class="panel-copy">
+            <h3>Mira tu avance</h3>
+            <p>Cuántos hábitos completaste cada día de la semana, tu historial y tus rachas. Si dejas un hábito, sus registros se quedan en el historial.</p>
+            <ul class="checklist" role="list">
+              <li>Comparas la semana solo con tu semana anterior.</li>
+              <li>Un mapa de constancia de las últimas 16 semanas.</li>
+              <li>El avance de los últimos 30 días para cada hábito.</li>
+            </ul>
           </div>
-          <div>
-            <dt>Ajustes</dt>
-            <dd>El tema claro, oscuro o el del sistema, los documentos legales, el correo de soporte, el cierre de sesión y la eliminación de la cuenta con todos sus datos.</dd>
+          <figure class="screen panel-screen">
+            <a class="zoom-link" href="assets/progreso.png" data-title="Pantalla Progreso">
+              <img src="assets/progreso.png" width="1080" height="2400" loading="lazy" alt="Pantalla Progreso: doce de veinte hábitos completados esta semana, con una barra por día, racha actual y mejor racha de cinco días, cumplimiento del 43 %, doce registros y el comienzo del mapa de las últimas 16 semanas.">
+              <span class="sr-only">Ver captura completa</span>
+              <span class="zoom-hint" aria-hidden="true">Ampliar</span>
+            </a>
+            <figcaption>Pantalla Progreso, con datos de demostración</figcaption>
+          </figure>
+        </div>
+        <div class="tab-panel reveal" id="panel-detalle" role="tabpanel" aria-labelledby="tab-detalle">
+          <div class="panel-copy">
+            <h3>Cada hábito, su calendario</h3>
+            <p>Desde Hoy o Progreso abres cualquier hábito y ves su racha actual, su mejor racha y los días hechos.</p>
+            <ul class="checklist" role="list">
+              <li>Un calendario mensual que puedes recorrer.</li>
+              <li>Marca o desmarca cualquiera de los últimos siete días.</li>
+              <li>Tus notas, junto al día en que las escribiste.</li>
+            </ul>
           </div>
+          <figure class="screen panel-screen">
+            <a class="zoom-link" href="assets/detalle.png" data-title="Detalle de un hábito">
+              <img src="assets/detalle.png" width="1080" height="2160" loading="lazy" alt="Detalle del hábito Leer: racha de 3, mejor racha de 3 y 3 días hechos, con el calendario de noviembre de 2026 en el que están marcados los días 25, 26 y 27.">
+              <span class="sr-only">Ver captura completa</span>
+              <span class="zoom-hint" aria-hidden="true">Ampliar</span>
+            </a>
+            <figcaption>Detalle de un hábito, con datos de demostración</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive demo. An illustration built for the site, not a screenshot. Nothing is saved. -->
+    <section id="pruebalo" class="section demo-section" aria-labelledby="demo-title">
+      <div class="shell demo-grid">
+        <div class="demo-intro reveal">
+          <h2 id="demo-title">Pruébala</h2>
+          <p class="lead">Toca un hábito o deslízalo hacia la derecha, como en la app.</p>
+        </div>
+        <div class="demo-extras reveal">
+          <div class="picker" id="demo-picker" hidden>
+            <p class="picker-title" id="picker-title">Elige hasta seis prácticas</p>
+            <ul class="picker-list" id="picker-list" role="list" aria-labelledby="picker-title"></ul>
+          </div>
+          <p class="demo-note">Es una demostración, no una captura de la app. No guarda nada.</p>
+        </div>
+        <div class="demo reveal" id="demo">
+          <noscript><p class="demo-fallback">La demostración necesita JavaScript. Puedes ver las capturas reales de la app más arriba.</p></noscript>
+          <div class="demo-phone" id="demo-phone" hidden>
+            <p class="demo-date" id="demo-date">Hoy</p>
+            <p class="demo-greeting" id="demo-greeting">Hola</p>
+            <div class="progress-card" id="progress-card">
+              <svg class="progress-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <circle class="ring-track" cx="50" cy="50" r="40"/>
+                <circle class="ring-fill" id="ring-fill" cx="50" cy="50" r="40" pathLength="100"/>
+                <g class="ring-sprout" id="ring-sprout">
+                  <path class="sprout-stem" d="M50 66V48"/>
+                  <path class="sprout-leaf sprout-leaf-l" d="M50 56C50 49 45 45 37 45C37 52 42 56 50 56Z"/>
+                  <path class="sprout-leaf sprout-leaf-r" d="M50 51C50 43 55 37 63 37C63 45 58 51 50 51Z"/>
+                </g>
+              </svg>
+              <div class="progress-copy">
+                <p class="progress-label">Tu progreso de hoy</p>
+                <p class="progress-count"><span id="done-count">0</span> de <span id="total-count">4</span></p>
+                <p class="progress-message" id="progress-message">Empieza con uno. Sin prisa.</p>
+              </div>
+              <svg class="card-waves" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30C60 10 120 50 200 30S340 10 400 30 M0 46C70 30 130 60 210 44S340 28 400 46"/></svg>
+              <div class="burst" id="burst" aria-hidden="true"></div>
+            </div>
+            <div class="demo-list-head">
+              <h3>Tus hábitos</h3>
+              <button class="link-button" type="button" id="demo-reset">Empezar de nuevo</button>
+            </div>
+            <ul class="habit-list" id="habit-list" role="list" aria-label="Hábitos de la demostración"></ul>
+            <div class="toast" id="toast" hidden>
+              <span id="toast-text"></span>
+              <button type="button" class="toast-undo" id="toast-undo">Deshacer</button>
+            </div>
+          </div>
+          <p class="sr-only" id="demo-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personalisation and numbers -->
+    <section id="ajustes" class="shell section ambient-section" aria-labelledby="ambient-title">
+      <div class="ambient-copy reveal">
+        <h2 id="ambient-title">Ajustes</h2>
+        <p class="lead">La app tiene cuatro ambientes de color, tema claro u oscuro, y vibración y celebraciones que puedes apagar.</p>
+        <div class="ambient-picker" id="ambient-picker" hidden>
+          <p class="picker-title" id="ambient-label">Prueba los ambientes aquí</p>
+          <div class="ambient-options" role="group" aria-labelledby="ambient-label">
+            <button class="ambient" type="button" data-ambient="forest" aria-pressed="true"><span class="ambient-dot forest" aria-hidden="true"></span>Bosque</button>
+            <button class="ambient" type="button" data-ambient="clay" aria-pressed="false"><span class="ambient-dot clay" aria-hidden="true"></span>Arcilla</button>
+            <button class="ambient" type="button" data-ambient="ocean" aria-pressed="false"><span class="ambient-dot ocean" aria-hidden="true"></span>Mar</button>
+            <button class="ambient" type="button" data-ambient="dusk" aria-pressed="false"><span class="ambient-dot dusk" aria-hidden="true"></span>Lavanda</button>
+          </div>
+          <p class="ambient-note">No se guarda.</p>
+        </div>
+        <ul class="settings-list" role="list">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg>Tema claro, oscuro o el del sistema</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Vibración y celebraciones a tu gusto</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Documentos legales y correo de soporte</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Cierre de sesión y eliminación de la cuenta con todos sus datos</li>
+        </ul>
+      </div>
+      <div class="numbers reveal">
+        <dl class="stat-grid">
+          <div class="stat"><dt>prácticas en el catálogo</dt><dd><span class="count" data-count="14">14</span></dd></div>
+          <div class="stat"><dt>iconos para tus hábitos</dt><dd><span class="count" data-count="12">12</span></dd></div>
+          <div class="stat"><dt>colores para elegir</dt><dd><span class="count" data-count="8">8</span></dd></div>
+          <div class="stat"><dt>semanas en el mapa de constancia</dt><dd><span class="count" data-count="16">16</span></dd></div>
         </dl>
+        <figure class="heatmap-figure">
+          <div class="heatmap" id="heatmap" aria-hidden="true"></div>
+          <figcaption>Mapa de constancia con datos inventados.</figcaption>
+        </figure>
       </div>
-      <figure class="screen section-screen">
-        <a class="zoom-link" href="assets/progreso.png" data-title="Pantalla Progreso">
-          <img src="assets/progreso.png" width="1080" height="2400" loading="lazy" alt="Pantalla Progreso: doce de veinte hábitos completados esta semana, con una barra por día, racha actual y mejor racha de cinco días, cumplimiento del 43 %, doce registros y el comienzo del mapa de las últimas 16 semanas.">
-          <span class="sr-only">Ver captura completa</span>
-          <span class="zoom-hint" aria-hidden="true">Ampliar</span>
-        </a>
-        <figcaption>Pantalla Progreso, con datos de demostración</figcaption>
-      </figure>
     </section>
 
+    <!-- What you will not find -->
+    <section class="section no-section" aria-labelledby="no-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2 id="no-title">Lo que la app no tiene</h2>
+        </div>
+        <ul class="no-grid" role="list">
+          <li class="no-card reveal">
+            <span class="no-icon" aria-hidden="true"><svg class="icon"><use href="#i-megaphone"/></svg><svg class="icon strike" viewBox="0 0 24 24"><path d="M4 4L20 20"/></svg></span>
+            <h3>Sin anuncios</h3>
+          </li>
+          <li class="no-card reveal">
+            <span class="no-icon" aria-hidden="true"><svg class="icon"><use href="#i-eye"/></svg><svg class="icon strike" viewBox="0 0 24 24"><path d="M4 4L20 20"/></svg></span>
+            <h3>Sin rastreadores ni analítica</h3>
+          </li>
+          <li class="no-card reveal">
+            <span class="no-icon" aria-hidden="true"><svg class="icon"><use href="#i-podium"/></svg><svg class="icon strike" viewBox="0 0 24 24"><path d="M4 4L20 20"/></svg></span>
+            <h3>Sin puntos ni rankings</h3>
+          </li>
+          <li class="no-card reveal">
+            <span class="no-icon" aria-hidden="true"><svg class="icon"><use href="#i-bell"/></svg><svg class="icon strike" viewBox="0 0 24 24"><path d="M4 4L20 20"/></svg></span>
+            <h3>Sin notificaciones</h3>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Privacy -->
     <section id="privacidad" class="shell section" aria-labelledby="privacy-title">
-      <div class="privacy-copy">
-        <p class="eyebrow">Privacidad</p>
+      <div class="privacy-copy reveal">
         <h2 id="privacy-title">Tu cuenta y tus datos</h2>
         <p class="lead">Para registrarte basta con un correo y una contraseña. No pedimos tu nombre, tu teléfono ni tu fecha de nacimiento.</p>
         <p>Antes de crear la cuenta puedes abrir por separado los términos y la política de privacidad. La casilla para aceptarlos empieza sin marcar.</p>
@@ -110,7 +332,7 @@
           <li><a href="eliminar-cuenta/">Eliminar cuenta y datos</a></li>
         </ul>
       </div>
-      <figure class="screen section-screen cropped">
+      <figure class="screen section-screen cropped reveal">
         <a class="zoom-link" href="assets/registro.png" data-title="Pantalla de registro">
           <img src="assets/registro.png" width="1080" height="2400" loading="lazy" alt="Pantalla de registro de la app: campos vacíos de correo, contraseña y confirmación, y la casilla de aceptación de los términos y la política de privacidad sin marcar.">
           <span class="sr-only">Ver captura completa</span>
@@ -119,11 +341,35 @@
         <figcaption>Pantalla de registro de la app</figcaption>
       </figure>
     </section>
+
+    <!-- Closing -->
+    <section class="section closing" aria-labelledby="closing-title">
+      <div class="shell closing-inner reveal">
+        <button class="grow-logo" type="button" id="grow-logo" aria-label="Hacer crecer el brote">
+          <svg viewBox="0 0 108 108" aria-hidden="true" focusable="false">
+            <rect width="108" height="108" rx="29" class="gl-bg"/>
+            <g transform="translate(54 54) scale(1.3) translate(-54 -54)" fill="none">
+              <circle cx="54" cy="54" r="24" class="gl-track"/>
+              <path d="M54,30A24,24 0 1 1 30,54" class="gl-arc" pathLength="100"/>
+              <g transform="translate(34.8 34.4) scale(1.6)">
+                <g class="gl-sprout">
+                  <path d="M12,20V11.5" class="gl-stem"/>
+                  <path d="M12,14C12,10.5 9.5,8.5 5.5,8.5C5.5,12 8,14 12,14Z" class="gl-leaf gl-leaf-l"/>
+                  <path d="M12,11.5C12,7.5 14.5,4.5 18.5,4.5C18.5,8.5 16,11.5 12,11.5Z" class="gl-leaf gl-leaf-r"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </button>
+        <h2 id="closing-title">Un día a la vez.</h2>
+        <p class="closing-actions"><a class="button primary" href="mailto:danny.j.lopez@outlook.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Escribir a soporte</a></p>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
       <div>
-        <a class="brand" href="./"><img src="assets/icono.png" width="32" height="32" alt=""><span>A Mi Ritmo</span></a>
+        <a class="brand" href="./"><img src="assets/favicon.svg" width="32" height="32" alt=""><span>A Mi Ritmo</span></a>
         <p class="footer-support">Soporte: <a href="mailto:danny.j.lopez@outlook.com">danny.j.lopez@outlook.com</a></p>
       </div>
       <nav class="footer-links" aria-label="Información legal y preferencias">
@@ -135,6 +381,10 @@
       </nav>
     </div>
   </footer>
+  <a class="to-top" href="#main" id="to-top" aria-label="Volver arriba">
+    <svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="ttr-track" cx="24" cy="24" r="21"/><circle class="ttr-fill" id="to-top-fill" cx="24" cy="24" r="21" pathLength="100"/></svg>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5.5 M6.5 11L12 5.5L17.5 11"/></svg>
+  </a>
   <dialog class="cookie-dialog" id="cookie-dialog" aria-labelledby="cookie-dialog-title">
     <h2 id="cookie-dialog-title">Preferencias de cookies</h2>
     <p>El sitio guarda tu elección en este navegador durante 180 días. Puedes aceptarla o rechazarla y seguir navegando. El sitio funciona sin cookies, analítica o publicidad.</p>
