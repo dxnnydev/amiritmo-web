@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Mi Ritmo es una app para Android que te ayuda a registrar hábitos y consultar tu progreso a tu propio ritmo.">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="A Mi Ritmo es una app gratuita para Android con la que registras tus hábitos diarios y ves tu progreso, sin anuncios ni comparaciones.">
+  <meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15201b" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>A Mi Ritmo · Pequeños pasos, grandes cambios</title>
@@ -17,7 +18,7 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="./" aria-current="page"><img src="assets/icono.png" width="36" height="36" alt=""><span>A Mi Ritmo</span></a>
-      <nav aria-label="Navegación principal">
+      <nav class="site-nav" aria-label="Navegación principal">
         <a href="#habitos">La app</a>
         <a href="#privacidad">Privacidad</a>
       </nav>
@@ -27,7 +28,7 @@
     <div class="shell notice-inner">
       <div class="notice-copy">
         <h2 id="cookie-notice-title">Tu elección de cookies</h2>
-        <p>Guardamos solo tu elección en este navegador. <a href="cookies/">Consulta la política de cookies</a>.</p>
+        <p>El sitio no usa cookies, analítica ni publicidad. Solo recuerda en este navegador lo que elijas aquí. <a href="cookies/">Política de cookies</a></p>
       </div>
       <div class="cookie-actions">
         <button class="button secondary" type="button" data-decision="accepted">Aceptar</button>
@@ -39,81 +40,73 @@
   <main id="main" tabindex="-1">
     <section class="shell hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Hábitos diarios para Android</p>
-        <h1 id="hero-title">Pequeños pasos,<br><em>grandes cambios.</em></h1>
-        <p class="hero-intro">Elige los hábitos que quieres practicar, marca lo que hiciste hoy y mira cómo avanzas con el tiempo.</p>
-        <div class="hero-action">
-          <a class="button primary" href="#habitos">Conoce la app</a>
-          <span>Versión en preparación</span>
-        </div>
+        <h1 id="hero-title">Pequeños pasos, grandes cambios.</h1>
+        <p class="hero-intro">Elige los hábitos que quieres practicar, marca lo que haces cada día y consulta tu progreso.</p>
+        <p class="status">App gratuita para Android, en preparación.</p>
       </div>
-      <figure class="hero-visual">
-        <div class="hero-art">
-          <div class="orbit" aria-hidden="true"></div>
-          <div class="phone phone-hero">
-            <img src="assets/hoy.png" width="1080" height="2400" fetchpriority="high" alt="Pantalla Hoy con dos de tres hábitos completados: estudiar y leer.">
-          </div>
-          <span class="art-caption" aria-hidden="true"><i></i> Pantalla Hoy</span>
-        </div>
-        <figcaption>Captura de la app con datos de demostración</figcaption>
+      <figure class="screen hero-screen">
+        <img src="assets/hoy.png" width="1080" height="2400" fetchpriority="high" alt="Pantalla Hoy de la app: viernes 27 de noviembre, dos de tres hábitos completados. Estudiar y Leer están marcados; Practicar un idioma, pendiente.">
+        <figcaption>Pantalla Hoy, con datos de demostración</figcaption>
       </figure>
     </section>
 
-    <section id="habitos" class="routine" aria-labelledby="routine-title">
-      <div class="shell routine-inner">
-        <div class="routine-heading">
-          <p class="eyebrow">Cómo funciona</p>
-          <h2 id="routine-title">Un día a la vez.</h2>
-        </div>
-        <ul class="routine-list">
-          <li><h3>Elige una práctica</h3><p>Empieza con una plantilla, como leer, estudiar o practicar un idioma. Personalízala con un icono y un color.</p></li>
-          <li><h3>Registra tu día</h3><p>Marca cada hábito al completarlo. En Hoy puedes ver qué hiciste y qué te queda pendiente.</p></li>
-          <li><h3>Revisa tu progreso</h3><p>Consulta tu actividad semanal, tu historial y tus rachas personales cuando quieras.</p></li>
+    <section id="habitos" class="shell section" aria-labelledby="app-title">
+      <div>
+        <h2 id="app-title">Hoy, Progreso y Ajustes</h2>
+        <dl class="tabs">
+          <div>
+            <dt>Hoy</dt>
+            <dd>
+              Eliges entre ocho prácticas, como leer, estudiar, escribir o practicar un idioma, y les das un icono y un color. Durante el día marcas lo que ya hiciste; si te equivocas, quitas la marca.
+              <ul class="swatches" role="list" aria-label="Colores disponibles">
+                <li class="sage">Salvia</li>
+                <li class="clay">Arcilla</li>
+                <li class="ocean">Océano</li>
+                <li class="gold">Mostaza</li>
+                <li class="plum">Ciruela</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Progreso</dt>
+            <dd>Cuántos hábitos completaste cada día de la semana, tu historial y tus rachas. Si dejas un hábito, sus registros se quedan en el historial.</dd>
+          </div>
+          <div>
+            <dt>Ajustes</dt>
+            <dd>El tema claro, oscuro o el del sistema, los documentos legales, el correo de soporte, el cierre de sesión y la eliminación de la cuenta con todos sus datos.</dd>
+          </div>
+        </dl>
+      </div>
+      <figure class="screen section-screen">
+        <img src="assets/progreso.png" width="1080" height="2400" loading="lazy" alt="Pantalla Progreso: diez de quince hábitos completados esta semana, con una barra por día, cumplimiento general del 67 %, racha actual y mejor racha de cinco días, e historial.">
+        <figcaption>Pantalla Progreso, con datos de demostración</figcaption>
+      </figure>
+    </section>
+
+    <section id="privacidad" class="shell section" aria-labelledby="privacy-title">
+      <div class="privacy-copy">
+        <h2 id="privacy-title">Tu cuenta y tus datos</h2>
+        <p class="lead">Para registrarte basta con un correo y una contraseña. No pedimos tu nombre, tu teléfono ni tu fecha de nacimiento.</p>
+        <p>Antes de crear la cuenta puedes abrir por separado los términos y la política de privacidad. La casilla para aceptarlos empieza sin marcar.</p>
+        <p>En tu cuenta se guardan los hábitos que eliges, los días en que los marcas y la constancia de que aceptaste los documentos. La app no incluye publicidad, analítica ni rastreadores.</p>
+        <p>Puedes borrar la cuenta y sus datos desde Ajustes. Si ya no tienes la app instalada, pide la eliminación por correo.</p>
+        <ul class="doc-links" role="list">
+          <li><a href="privacidad/">Política de privacidad</a></li>
+          <li><a href="terminos/">Términos y condiciones</a></li>
+          <li><a href="eliminar-cuenta/">Eliminar cuenta y datos</a></li>
         </ul>
       </div>
-    </section>
-
-    <section class="shell progress-section" aria-labelledby="progress-title">
-      <figure class="progress-visual">
-        <div class="progress-art">
-          <div class="phone phone-progress">
-            <img src="assets/progreso.png" width="1080" height="2400" loading="lazy" alt="Pantalla Progreso con el resumen de la semana, el porcentaje general, las rachas y el historial.">
-          </div>
-        </div>
-        <figcaption>Pantalla Progreso · Datos de demostración</figcaption>
+      <figure class="screen section-screen cropped">
+        <img src="assets/registro.png" width="1080" height="2400" loading="lazy" alt="Pantalla de registro de la app: campos vacíos de correo, contraseña y confirmación, y la casilla de aceptación de los términos y la política de privacidad sin marcar.">
+        <figcaption>Pantalla de registro de la app</figcaption>
       </figure>
-      <div class="progress-copy">
-        <h2 id="progress-title">Mira lo que has ido construyendo.</h2>
-        <p>El resumen de la semana muestra cuántos hábitos completaste cada día. Puedes volver al historial para ver tus registros anteriores.</p>
-      </div>
-    </section>
-
-    <section id="privacidad" class="privacy-section" aria-labelledby="privacy-title">
-      <div class="shell privacy-inner">
-        <div class="privacy-copy">
-          <p class="eyebrow">Privacidad</p>
-          <h2 id="privacy-title">Tú decides sobre tus datos.</h2>
-          <p>La cuenta se crea con correo y contraseña. Antes de registrarte puedes leer los términos y la política de privacidad por separado.</p>
-          <p>Puedes pedir que eliminemos tu cuenta y sus datos desde Ajustes o por correo.</p>
-          <div class="privacy-actions">
-            <a class="button secondary" href="privacidad/">Política de privacidad</a>
-            <a href="eliminar-cuenta/">Eliminar cuenta y datos</a>
-          </div>
-        </div>
-        <figure class="registration-visual">
-          <div class="phone phone-registration">
-            <img src="assets/registro.png" width="1080" height="2400" loading="lazy" alt="Pantalla de registro con campos vacíos, enlaces legales y casilla de aceptación desmarcada.">
-          </div>
-          <figcaption>Pantalla de registro de la app</figcaption>
-        </figure>
-      </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
       <div>
         <a class="brand" href="./"><img src="assets/icono.png" width="32" height="32" alt=""><span>A Mi Ritmo</span></a>
-        <p class="footer-support">Soporte por correo<br><a href="mailto:danny.j.lopez@outlook.com">danny.j.lopez@outlook.com</a></p>
+        <p class="footer-support">Soporte: <a href="mailto:danny.j.lopez@outlook.com">danny.j.lopez@outlook.com</a></p>
       </div>
       <nav class="footer-links" aria-label="Información legal y preferencias">
         <a href="privacidad/">Política de privacidad</a>
